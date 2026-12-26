@@ -1,0 +1,7 @@
+# Lets Render set everything up from this file.
+services:
+  - type: web
+    name: tarneeba
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz

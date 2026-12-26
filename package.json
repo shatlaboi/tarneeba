@@ -1,0 +1,31 @@
+{
+  "name": "tarneeba",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tarneeba – طرنيبة: Tarneeb for four, online or against bots",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c yellow,green \"npm run dev -w @tarneeba/server\" \"npm run dev -w @tarneeba/web\"",
+    "build": "npm run build -w @tarneeba/web && npm run build -w @tarneeba/server",
+    "start": "npm run start -w @tarneeba/server",
+    "build:single": "npm run build:single -w @tarneeba/web",
+    "test": "vitest run",
+    "typecheck": "tsc -p packages/engine && tsc -p apps/server && tsc -p apps/web",
+    "simulate": "tsx packages/engine/scripts/simulate.ts",
+    "db:migrate": "npm run migrate -w @tarneeba/server"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "concurrently": "^9.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^5.1.2"
+  }
+}

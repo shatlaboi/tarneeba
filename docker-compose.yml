@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports: ["3001:3001"]
+    environment:
+      DATABASE_URL: postgres://tarneeba:tarneeba@db:5432/tarneeba
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: tarneeba, POSTGRES_PASSWORD: tarneeba, POSTGRES_DB: tarneeba }
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U tarneeba"], interval: 3s, retries: 20 }
+volumes: { data: {} }
