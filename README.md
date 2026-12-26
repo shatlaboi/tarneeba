@@ -44,7 +44,15 @@ Row level security is switched on with no policies, so the tables cannot be read
 
 ## Deploy
 
-The simplest set-up is one container for everything. Any host that runs a Dockerfile and supports WebSockets will do (Railway, Render, Fly.io, a VPS).
+### Cloudflare (free, no container)
+
+`wrangler.jsonc` holds the whole set-up. In the Cloudflare dashboard, go to **Workers & Pages**, choose **Create application**, import this repository and press **Deploy**. Leave the build command empty and the deploy command as `npx wrangler deploy`. Later pushes to `main` deploy by themselves.
+
+One Durable Object runs every room, and profiles and statistics are kept in its built-in database, so no Supabase is needed. Try it locally with `npm run dev:cloudflare`. A new deployment ends matches in progress.
+
+### A container (Render, Railway, a VPS)
+
+One container runs everything. Any host that runs a Dockerfile and supports WebSockets will do (Railway, Render, Fly.io, a VPS).
 
 1. Push this folder to a Git repository and create a service from it. The host finds the `Dockerfile`.
 2. Set `DATABASE_URL` (and `DATABASE_SSL=true` for Supabase). Set `PORT` only if the host asks for a specific one.
@@ -73,7 +81,7 @@ The suite plays 1,500 complete matches, checking after every move that all 52 ca
 | --- | --- |
 | `packages/engine` | The rules, scoring, bots and table clock. No interface code, no dependencies. |
 | `packages/protocol` | Every message between app and server, and the quick-chat phrases. |
-| `apps/server` | Accounts, rooms, matchmaking, statistics. Checks every move with the engine. |
+| `apps/server` | Accounts, rooms, matchmaking, statistics. Checks every move with the engine. `hub.ts` is the game service; `app.ts` runs it on Node.js and `worker.ts` on Cloudflare. |
 | `apps/web` | The React app. The same table screen draws bot games and online games. |
 
 `TableRunner` in the engine drives a table (bots, timers, pauses). The browser runs it for bot games and the server runs it for online ones.

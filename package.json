@@ -17,15 +17,19 @@
     "start": "npm run start -w @tarneeba/server",
     "build:single": "npm run build:single -w @tarneeba/web",
     "test": "vitest run",
-    "typecheck": "tsc -p packages/engine && tsc -p apps/server && tsc -p apps/web",
+    "typecheck": "tsc -p packages/engine && tsc -p apps/server && tsc -p apps/web && tsc -p apps/server/tsconfig.worker.json",
     "simulate": "tsx packages/engine/scripts/simulate.ts",
-    "db:migrate": "npm run migrate -w @tarneeba/server"
+    "db:migrate": "npm run migrate -w @tarneeba/server",
+    "build:cloudflare": "npm run build:cloudflare -w @tarneeba/web",
+    "dev:cloudflare": "wrangler dev"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
     "@types/node": "^22.0.0",
     "concurrently": "^9.0.0",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { MemoryStore, PgStore, type FinishedMatch, type Store } from '../src/store';
+import { PgStore } from '../src/pgStore';
+import { MemoryStore, type FinishedMatch, type Store } from '../src/store';
 
 const match = (ids: string[], winner: 0 | 1, extra: Partial<FinishedMatch> = {}): FinishedMatch => ({
   id: randomUUID(), mode: 'classic', target: 41, scores: winner === 0 ? [44, 12] : [-3, 41], winner, hands: [], startedAt: new Date(),

@@ -39,8 +39,13 @@ export async function connect(): Promise<boolean> {
   if (socket?.connected && signedIn) return signedIn;
   if (!socket) {
     useOnline.setState({ status: 'connecting' });
-    const { io } = await import('socket.io-client');
-    socket = io(import.meta.env.VITE_SERVER_URL || undefined, { transports: ['websocket', 'polling'], reconnectionDelayMax: 4000, autoConnect: false }) as GameClient;
+    if (import.meta.env.VITE_TRANSPORT === 'ws') {
+      const { WsClient } = await import('../lib/wsClient');
+      socket = new WsClient(`${location.origin.replace(/^http/, 'ws')}/ws`) as unknown as GameClient;
+    } else {
+      const { io } = await import('socket.io-client');
+      socket = io(import.meta.env.VITE_SERVER_URL || undefined, { transports: ['websocket', 'polling'], reconnectionDelayMax: 4000, autoConnect: false }) as GameClient;
+    }
     listen(socket);
   }
   const s = socket;

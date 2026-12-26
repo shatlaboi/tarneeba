@@ -1,7 +1,8 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp } from './app';
-import { MemoryStore, PgStore, type Store } from './store';
+import { PgStore } from './pgStore';
+import { MemoryStore, type Store } from './store';
 
 const { DATABASE_URL, DATABASE_SSL, PORT = '3001', WEB_ORIGIN } = process.env;
 

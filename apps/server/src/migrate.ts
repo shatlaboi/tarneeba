@@ -1,4 +1,4 @@
-import { PgStore } from './store';
+import { PgStore } from './pgStore';
 
 if (!process.env.DATABASE_URL) {
   console.error('Set DATABASE_URL first (see .env.example).');
